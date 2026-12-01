@@ -1,0 +1,42 @@
+{
+  "objects": [
+    {
+      "type": "SPHERE",
+      "color": "green",
+      "center": [1, 0, -5],
+      "radius": 0.5
+    },
+    {
+      "type": "SPHERE",
+      "color": "blue",
+      "center": [-1, 0, -5],
+      "radius": 0.5
+    },
+    {
+      "type": "SPHERE",
+      "color": "white",
+      "center": [0, -100, -5],
+      "radius": 99
+    }
+  ],
+  "lights": [
+    {
+      "type": "POINT",
+      "position": [1, 2, -3],
+      "color": "white",
+      "intensity": 3
+    },
+    {
+      "type": "POINT",
+      "position": [-1, 2, -3],
+      "color": "white",
+      "intensity": 3
+    }
+  ],
+  "camera": {
+    "position": [0, 0, 0],
+    "direction": [0, 0, 1],
+    "up": [0, 1, 0],
+    "fov": 90
+  }
+}
