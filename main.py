@@ -1,4 +1,5 @@
 import argparse
+import os
 
 from scene_loader import load_scene
 from viewers.png_viewer import PngViewer
@@ -47,6 +48,9 @@ def main():
 
     if args.threads < 1:
         raise SystemExit("--threads must be at least 1")
+
+    if not os.path.isfile(args.scene):
+        raise SystemExit("provided --scene file does not exist!")
 
     scene, camera = load_scene(args.scene, WIDTH, HEIGHT)
 
