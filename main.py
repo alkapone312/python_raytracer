@@ -48,9 +48,14 @@ def main():
     if args.threads < 1:
         raise SystemExit("--threads must be at least 1")
 
-    scene, camera = load_scene("scene.json", WIDTH, HEIGHT)
+    scene, camera = load_scene(args.scene, WIDTH, HEIGHT)
 
-    viewer = PngViewer(WIDTH, HEIGHT, args.output)
+    if args.viewer == "png":
+        viewer = PngViewer(WIDTH, HEIGHT, args.output)
+    else:
+        from viewers.pygame import PygameViewer
+
+        viewer = PygameViewer(WIDTH, HEIGHT, args.output)
 
     viewer.run(scene, camera, args.threads)
 
