@@ -32,6 +32,7 @@ class Color:
             self.alpha,
         )
 
+COLOR_TRANSPARENT = Color(0, 0, 0, 0)
 COLOR_BLACK = Color(0, 0, 0, 255)
 COLOR_WHITE = Color(255, 255, 255, 255)
 COLOR_RED = Color(255, 0, 0, 255)
