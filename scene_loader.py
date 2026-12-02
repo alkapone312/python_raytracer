@@ -1,7 +1,7 @@
 import json
 
-from image import COLOR_BLUE, COLOR_GREEN, COLOR_WHITE
-from lights import PointLight
+from image import COLOR_BLUE, COLOR_GREEN, COLOR_RED, COLOR_WHITE
+from lights import AmbientLight, AreaLight, DirectionalLight, PointLight
 from material import Material
 from raytracer import Camera
 from scene import Scene
@@ -16,6 +16,7 @@ def load_scene(filename, width, height):
     colors = {
         "green": COLOR_GREEN,
         "blue": COLOR_BLUE,
+        "red": COLOR_RED,
         "white": COLOR_WHITE,
     }
 
@@ -52,6 +53,42 @@ def load_scene(filename, width, height):
                         Vec3(*light["position"]),
                         light_color,
                         light["intensity"],
+                    )
+                )
+            case "DIRECTIONAL":
+                lights.append(
+                    DirectionalLight(
+                        Vec3(*light["direction"]),
+                        light_color,
+                        light["intensity"],
+                    )
+                )
+            case "AMBIENT":
+                lights.append(
+                    AmbientLight(
+                        light_color,
+                        light["intensity"],
+                    )
+                )
+            case "AREA":
+                match light["shape"]:
+                    case "SPHERE":
+                        emitter = Sphere(
+                            Material(light_color),
+                            Vec3(*light["center"]),
+                            light["radius"],
+                        )
+                    case _:
+                        raise ValueError(
+                            f"Unknown area light shape: {light['shape']}"
+                        )
+
+                lights.append(
+                    AreaLight(
+                        emitter,
+                        light_color,
+                        light["intensity"],
+                        light.get("samples", 32),
                     )
                 )
             case _:

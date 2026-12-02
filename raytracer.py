@@ -34,6 +34,15 @@ class Camera:
         
         return Ray(self.position, direction)
 
+    def copy(self):
+        return Camera(
+            position=Vec3(self.position.x, self.position.y, self.position.z),
+            direction=Vec3(self.direction.x, self.direction.y, self.direction.z),
+            up=Vec3(self.up.x, self.up.y, self.up.z),
+            fov=self.fov,
+            aspect_ratio=self.aspect_ratio,
+        )
+
 
 class Raytracer:
     def calculate_lighting(self, scene, hit):

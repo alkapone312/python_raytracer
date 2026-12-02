@@ -35,6 +35,9 @@ class Vec3:
     def smul(self, scalar):
         return Vec3(self.x * scalar, self.y * scalar, self.z * scalar)
 
+    def copy(self):
+        return Vec3(self.x, self.y, self.z)
+
     @staticmethod
     def random_unit():
         v = Vec3(

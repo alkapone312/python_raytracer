@@ -14,6 +14,13 @@ def parse_args():
         description="Python raytracer with interchangeable viewers"
     )
     parser.add_argument(
+        "-s",
+        "--scene",
+        type=str,
+        default="scene.json",
+        help="File name of scene description"
+    )
+    parser.add_argument(
         "--viewer",
         choices=("png", "pygame"),
         default="pygame",

@@ -1,13 +1,26 @@
 import math
+import random
 
-from scene import Object
+from scene import Object, SurfaceLightSource
+from vector import Vec3
 
 
-class Sphere(Object):
+class Sphere(Object, SurfaceLightSource):
     def __init__(self, material, center, radius):
         super().__init__(material)
         self.center = center
         self.radius = radius
+
+    def sample_surface(self):
+        z = random.uniform(-1.0, 1.0)
+        angle = random.uniform(0.0, 2.0 * math.pi)
+        radius = math.sqrt(1.0 - z * z)
+        normal = Vec3(
+            radius * math.cos(angle),
+            z,
+            radius * math.sin(angle),
+        )
+        return self.center.add(normal.smul(self.radius))
 
     def hit(self, ray, info):
         oc = ray.starting_position.sub(self.center)

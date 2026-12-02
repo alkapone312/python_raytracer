@@ -1,3 +1,12 @@
+from abc import ABC, abstractmethod
+
+
+class SurfaceLightSource(ABC):
+    @abstractmethod
+    def sample_surface(self):
+        raise NotImplementedError
+
+
 class Object:
     def __init__(self, material):
         self.material = material
