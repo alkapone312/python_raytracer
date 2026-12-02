@@ -16,7 +16,6 @@ def save_image_to_png(filename, image):
     row_size = width * 4
     pixel_data = bytearray()
 
-    # Tak jak w oryginale: pierwszy wiersz bufora zapisany na dole obrazu.
     for y in range(height - 1, -1, -1):
         start = y * row_size
         pixel_data.append(0)
