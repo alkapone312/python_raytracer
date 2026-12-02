@@ -4,6 +4,7 @@ import tempfile
 import unittest
 
 from lights import AmbientLight, DirectionalLight, PointLight
+from plane import Plane
 from scene_loader import load_scene
 from sphere import Sphere
 
@@ -55,6 +56,26 @@ class SceneLoaderTests(unittest.TestCase):
         self.assertIsInstance(scene.objects[0], Sphere)
         self.assertIsInstance(scene.lights[0], AmbientLight)
         self.assertEqual(camera.aspect_ratio, 2.0)
+
+    def test_loads_plane_object(self):
+        data = self.base_scene()
+        data["objects"] = [
+            {
+                "type": "PLANE",
+                "center": [0, -1, 0],
+                "normal": [0, 1, 0],
+                "width": 10,
+                "height": 10,
+                "color": "white",
+            }
+        ]
+        filename = self.write_scene(data)
+
+        scene, _ = load_scene(filename, 400, 400)
+
+        self.assertIsInstance(scene.objects[0], Plane)
+        self.assertEqual(scene.objects[0].width, 10)
+        self.assertEqual(scene.objects[0].height, 10)
 
     def test_loads_point_and_directional_lights(self):
         data = self.base_scene()

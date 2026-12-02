@@ -19,10 +19,12 @@
       "radius": 0.5
     },
     {
-      "type": "SPHERE",
+      "type": "PLANE",
       "color": "white",
-      "center": [0, -100, 0],
-      "radius": 99
+      "center": [0, -1, 0],
+      "normal": [0, 1, 0],
+      "width": 200,
+      "height": 200
     }
   ],
   "lights": [

@@ -3,6 +3,7 @@ import json
 from image import COLOR_BLUE, COLOR_GREEN, COLOR_RED, COLOR_WHITE
 from lights import AmbientLight, AreaLight, DirectionalLight, PointLight
 from material import Material
+from plane import Plane
 from raytracer import Camera
 from scene import Scene
 from sphere import Sphere
@@ -34,6 +35,16 @@ def load_scene(filename, width, height):
                         material,
                         Vec3(*obj["center"]),
                         obj["radius"],
+                    )
+                )
+            case "PLANE":
+                objects.append(
+                    Plane(
+                        material,
+                        Vec3(*obj["center"]),
+                        Vec3(*obj["normal"]),
+                        obj["width"],
+                        obj["height"],
                     )
                 )
             case _:
